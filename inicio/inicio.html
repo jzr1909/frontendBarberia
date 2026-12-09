@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BarberIA · Inicio</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="inicio.css" />
+</head>
+<body>
+
+  <header class="public-nav">
+    <a href="inicio.html" class="public-brand">
+      <span class="brand-icon">BI</span>
+      <strong>BarberIA</strong>
+    </a>
+    <nav class="public-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#horarios">Horarios</a>
+      <a href="#contacto">Contacto</a>
+      <a href="../login.html" class="btn-nav">Iniciar sesión</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Tu estilo, en manos de expertos</h1>
+      <p>Cortes, arreglos de barba y tratamientos con atención personalizada.</p>
+      <div class="estado-hoy" id="estadoHoy">
+        <span class="status-dot" id="estadoDot"></span>
+        <span id="estadoTexto">Verificando horario...</span>
+      </div>
+      <a href="#contacto" class="btn-primary-public">Agenda tu cita</a>
+    </div>
+  </section>
+
+  <section class="section" id="servicios">
+    <h2 class="section-title">Servicios</h2>
+    <p class="section-subtitle">Trabajamos con productos profesionales y atención sin prisa.</p>
+    <div class="grid-servicios" id="listaServicios"></div>
+  </section>
+
+  <section class="section section-alt" id="horarios">
+    <h2 class="section-title">Horarios de atención</h2>
+    <div class="panel-publico">
+      <table class="tabla-horarios">
+        <tbody id="listaHorarios"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="contacto">
+    <h2 class="section-title">Contacto</h2>
+    <div class="grid-contacto">
+      <div class="contacto-item">
+        <span>Dirección</span>
+        <strong>[Escribir dirección de la barbería]</strong>
+      </div>
+      <div class="contacto-item">
+        <span>Teléfono</span>
+        <strong>[Escribir teléfono]</strong>
+      </div>
+      <div class="contacto-item">
+        <span>WhatsApp</span>
+        <strong>[Escribir número de WhatsApp]</strong>
+      </div>
+      <div class="contacto-item">
+        <span>Correo</span>
+        <strong>[Escribir correo]</strong>
+      </div>
+    </div>
+  </section>
+
+  <footer class="public-footer">
+    <p>© BarberIA. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="inicio.js"></script>
+</body>
+</html>
