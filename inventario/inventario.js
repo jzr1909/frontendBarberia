@@ -1,11 +1,4 @@
 
- 
-
-        
-
-    
-
-
 
 async function obtenerProducto() {
     console.log("Iniciando consulta de Producto...");
@@ -39,50 +32,92 @@ async function obtenerProducto() {
     }
 }
 
+
 async function obtenerListaProductos() {
     console.log("Iniciando consulta de lista de productos...");
-    const url = `http://localhost:8080/productos`;
-    console.log("URL solicitada:", url);
 
+    const url = "http://localhost:8080/productos";
+    const tabla = document.getElementById("tablaProductos");
 
-     
+    if (!tabla) {
+        console.error("No se encontró la tabla de productos en el HTML.");
+        return;
+    }
+
     try {
-         const respuesta = await fetch(url, {
+        const respuesta = await fetch(url, {
             method: "GET",
             headers: {
-                "Accept": "application/json",
-            },
-            
+                "Accept": "application/json"
+            }
         });
+
         if (!respuesta.ok) {
             if (respuesta.status === 204) {
-                alert("No hay productos disponibles en la lista.");
-                console.log("La lista de productos está vacía.");
+                mostrarMensajeLista("No hay productos registrados.");
                 return;
             }
+
             const mensajeError = await respuesta.text();
             throw new Error(`Error ${respuesta.status}: ${mensajeError}`);
         }
-        const personas = await respuesta.json();
-        console.log("Lista de personas obtenida:");
-        // Iterar sobre la lista y mostrar cada producto en la consola
-        personas.forEach((producto, index) => {
-            console.log(`Producto: ${index + 1}`);
-            console.log(`Id: ${producto.id}`);
-            console.log(`Nombre: ${producto.nombre}`);
-            console.log(`Descripcion: ${producto.descripcion}`);
-            console.log(`Categoria: ${producto.categoria}`);
-            console.log(`Precio de Venta: ${producto.precioVenta}`);
-            console.log(`Stock: ${producto.stockActual}`);
-            console.log(`Estado: ${producto.estado}`);
-            console.log("-----------------------------");
-            console.log("");
+
+        const productos = await respuesta.json();
+        
+
+        // Limpiar los registros anteriores
+        tabla.replaceChildren();
+
+        if (!Array.isArray(productos) || productos.length === 0) {
+            mostrarMensajeLista("No hay productos registrados.");
+            return;
+        }
+
+        // Recorrer los productos recibidos
+        productos.forEach(producto => {
+
+            const fila = tabla.insertRow();
+            
+
+            fila.insertCell().textContent = producto.idProducto;
+            fila.insertCell().textContent = producto.nombre;
+            fila.insertCell().textContent = producto.descripcion;
+            fila.insertCell().textContent = producto.categoria;
+            fila.insertCell().textContent = producto.precioVenta;
+            fila.insertCell().textContent = producto.stockActual;
+            fila.insertCell().textContent = producto.estado ? "Activo": "Inactivo";
+
         });
+
+        console.log("Lista de productos obtenida correctamente.");
+
     } catch (error) {
         console.error("Error al obtener la lista de productos:", error);
+
+        mostrarMensajeLista("Error al cargar los productos.");
+
         alert("Hubo un problema al obtener la lista de productos: " + error.message);
     }
 }
+
+async function mostrarMensajeLista(mensaje) {
+     const tabla = document.getElementById("tablaProductos");
+
+    if (!tabla) {
+        console.error("No se encontró la tabla de productos.");
+        return;
+    }
+
+    tabla.replaceChildren();
+
+    const fila = tabla.insertRow();
+    const celda = fila.insertCell();
+
+    celda.colSpan = 7;
+    celda.className = "empty-cell";
+    celda.textContent = mensaje;
+}
+
 
 
 async function registrarProducto() {

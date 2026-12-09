@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,6 +8,7 @@
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/inventario/inventario.css" />
 </head>
+
 <body>
 
   <!-- Barra lateral -->
@@ -118,8 +120,50 @@
         </div>
       </form>
     </section>
+    
+<!-- Lista de productos -->
+<section class="panel-card table-section">
 
-   
-  <script src="/inventario/inventario.js"></script>
+    <div class="panel-header">
+        <div>
+            <h3>Lista de productos</h3>
+            <p>Consulta todos los productos registrados en el inventario.</p>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Categoría</th>
+                    <th>Precio de venta</th>
+                    <th>Stock</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaProductos">
+                <tr>
+                    <td colspan="7" class="empty-cell">
+                        Presiona Lista Completa para consultar los productos.
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+
+    <script src="/inventario/inventario.js"></script>
 </body>
+
 </html>
