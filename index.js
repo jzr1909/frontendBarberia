@@ -61,7 +61,7 @@ async function cargarResumenDashboard() {
   const consultas = [
     { ruta: "/productos", elementoId: "statProductos" },
     { ruta: "/barberos", elementoId: "statBarberos" },
-    { ruta: "/reservas", elementoId: "statReservas" }
+    { ruta: "/api/agenda/citas", elementoId: "statReservas" }
   ];
 
   let algunaConexionExitosa = false;
