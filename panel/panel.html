@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel · BarberIA</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <body>
+  <div class="pn-layout">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon">BI</div>
+          <div class="brand-text">
+            <h1>BarberIA</h1>
+            <span>Sistema de Gestión</span>
+          </div>
+        </div>
+        <p class="nav-label">Módulos</p>
+        <ul class="nav-list" id="listaModulos"></ul>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-box">
+          <strong id="pnNombre"></strong>
+          <span id="pnRol"></span>
+        </div>
+        <button id="btnSalir" class="btn-logout">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="pnTitulo"></h2>
+          <p>Selecciona un módulo para continuar.</p>
+        </div>
+      </header>
+      <section id="pnModulos" class="modules-grid"></section>
+    </main>
+  </div>
+
+  <script src="panel.js"></script>
+</body>
+</body>
+</html>
