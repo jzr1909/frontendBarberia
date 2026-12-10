@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar sesión · BarberIA</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <main class="login-page">
+    <section class="login-card">
+      <div class="login-header">
+        <div class="login-logo">BI</div>
+        <h1>BarberIA</h1>
+        <p>Ingresa con tu cuenta para continuar</p>
+      </div>
+
+      <div id="mensaje" class="login-alerta hidden" role="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="login-campo">
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" placeholder="tu@correo.com" autocomplete="username" />
+          <span id="errorCorreo" class="login-error hidden"></span>
+        </div>
+
+        <div class="login-campo">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" placeholder="Tu contraseña" autocomplete="current-password" />
+          <span id="errorPassword" class="login-error hidden"></span>
+        </div>
+
+        <button type="submit" id="btnIngresar" class="login-boton">Ingresar</button>
+      </form>
+
+      <a href="../index.html" class="login-volver">← Volver al inicio</a>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>
