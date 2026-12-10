@@ -40,6 +40,7 @@ function marcarEnlaceActivo() {
 
 // 3. Consulta el conteo de registros en tus endpoints REST (GET)
 async function obtenerTotalEndpoint(ruta) {
+  
   const response = await fetch(`${API_BASE_URL}${ruta}`, {
     method: "GET",
     headers: { Accept: "application/json" }
@@ -60,7 +61,7 @@ async function cargarResumenDashboard() {
 
   const consultas = [
     { ruta: "/productos", elementoId: "statProductos" },
-    { ruta: "/barberos", elementoId: "statBarberos" },
+    { ruta: "/api/barberos", elementoId: "statBarberos" },
     { ruta: "/api/agenda/citas", elementoId: "statReservas" }
   ];
 

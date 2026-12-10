@@ -1,9 +1,9 @@
 
 const API_URL = "http://localhost:8080/api/barberos";
 
-// ==========================================
+
 // REGISTRAR BARBERO
-// ==========================================
+
 
 async function registrarBarbero() {
 
@@ -45,9 +45,9 @@ async function registrarBarbero() {
 }
 
 
-// ==========================================
+
 // LISTAR TODOS LOS BARBEROS
-// ==========================================
+
 
 async function listarBarberos() {
 
