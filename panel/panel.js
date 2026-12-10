@@ -26,6 +26,18 @@ const PANELES = {
       { nombre: "Gestión de servicios", descripcion: "Catálogo de cortes y tratamientos.", href: "../servicios/servicios.html" },
       { nombre: "Agenda y reservas", descripcion: "Citas de todos los barberos.", href: null }
     ]
+  },
+    SUPERADMIN: {
+    titulo: "Panel de superadministrador",
+    modulos: [
+      { nombre: "Inicio", descripcion: "Servicios, horarios y contacto de la barbería.", href: "../inicio/inicio.html" },
+      { nombre: "Inventario", descripcion: "Productos, precios y existencias.", href: "../inventario/inventario.html" },
+      { nombre: "Ventas", descripcion: "Registro de cobros y comprobantes.", href: "../ventas/ventas.html" },
+      { nombre: "Gestión de usuarios", descripcion: "Crear, editar y eliminar cuentas del sistema.", href: null },
+      { nombre: "Solicitudes de barberías", descripcion: "Aprobar o rechazar barberías nuevas.", href: null },
+      { nombre: "Gestión de barberos", descripcion: "Registro del equipo de barberos.", href: "../barberos/index.html" },
+      { nombre: "Gestión de servicios", descripcion: "Catálogo de cortes y tratamientos.", href: "../servicios/servicios.html" }
+    ]
   }
 };
 

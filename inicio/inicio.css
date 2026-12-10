@@ -1,19 +1,24 @@
-/* Página pública: no usa la barra lateral de styles.css */
+
+/* ========================================
+   INICIO - BARBERIA
+======================================== */
+
 body {
   display: block;
+  min-height: 100vh;
+  margin: 0;
   background: var(--bg);
 }
 
+/* ========================================
+   NAVEGACION
+======================================== */
+
 .public-nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 16px 48px;
+  padding: 16px 40px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
@@ -21,232 +26,317 @@ body {
 .public-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-decoration: none;
-  color: var(--text-main);
+  color: inherit;
+  font-size: 1.2rem;
 }
 
-.public-brand strong {
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 12px;
+  font-weight: 700;
 }
 
 .public-links {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
+  gap: 28px;
 }
 
-.public-links a:not(.btn-nav) {
-  text-decoration: none;
+.public-links a {
   color: var(--text-muted);
-  font-size: 0.92rem;
-  font-weight: 500;
-}
-
-.public-links a:not(.btn-nav):hover {
-  color: var(--text-main);
-}
-
-.btn-nav,
-.btn-primary-public {
-  display: inline-block;
-  text-decoration: none;
-  font-weight: 600;
   font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.public-links .btn-nav {
   padding: 10px 18px;
-  border-radius: 10px;
-  transition: background-color 0.18s ease;
-}
-
-.btn-nav {
   background: var(--accent);
-  color: #ffffff;
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 600;
 }
 
-.btn-nav:hover {
-  background: var(--accent-hover);
-}
+/* ========================================
+   PORTADA
+======================================== */
 
 .hero {
-  padding: 96px 24px;
-  background: linear-gradient(135deg, #1f2328 0%, #3a3f47 100%);
-  color: #ffffff;
-  text-align: center;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  padding: 45px 5%;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+  max-width: 650px;
 }
 
 .hero h1 {
-  font-size: 2.4rem;
+  font-size: 2.2rem;
+  margin-bottom: 12px;
   font-weight: 700;
-  letter-spacing: -0.03em;
-  margin-bottom: 14px;
 }
 
 .hero p {
-  font-size: 1.05rem;
-  opacity: 0.85;
-  margin-bottom: 26px;
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 20px;
 }
 
 .estado-hoy {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  gap: 10px;
+  margin-bottom: 22px;
   font-size: 0.9rem;
-  margin-bottom: 28px;
+  color: var(--text-muted);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.status-dot.online {
+  background: #22a765;
+}
+
+.status-dot.offline {
+  background: var(--danger);
 }
 
 .btn-primary-public {
-  background: #ffffff;
-  color: var(--accent);
-  padding: 13px 26px;
+  display: inline-block;
+  padding: 12px 22px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.btn-primary-public:hover {
-  background: #e5e7eb;
-}
+/* ========================================
+   SECCIONES
+======================================== */
 
 .section {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 64px 24px;
+  padding: 40px 5%;
 }
 
 .section-alt {
-  max-width: none;
-  background: var(--surface);
-}
-
-.section-alt > * {
-  max-width: 1100px;
-  margin-left: auto;
-  margin-right: auto;
+  background: var(--bg);
 }
 
 .section-title {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
   margin-bottom: 8px;
 }
 
 .section-subtitle {
   color: var(--text-muted);
-  margin-bottom: 28px;
+  font-size: 0.9rem;
+  margin-bottom: 25px;
 }
+
+/* ========================================
+   SERVICIOS
+======================================== */
 
 .grid-servicios {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
 }
 
 .servicio-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 24px;
-  box-shadow: var(--shadow-sm);
+  padding: 25px;
 }
 
 .servicio-card h3 {
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 600;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .servicio-card p {
   color: var(--text-muted);
   font-size: 0.9rem;
-  margin-bottom: 16px;
+  min-height: 55px;
 }
 
 .servicio-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding-top: 14px;
+  gap: 10px;
+  padding-top: 15px;
+  margin-top: 18px;
   border-top: 1px solid var(--border);
 }
 
+.servicio-meta span {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* ========================================
+   HORARIOS
+======================================== */
+
 .panel-publico {
-  background: var(--bg);
+  max-width: 800px;
+  padding: 25px;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 8px 24px;
-  max-width: 560px;
 }
 
 .tabla-horarios {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
 }
 
-.tabla-horarios td {
-  padding: 14px 0;
+.tabla-horarios tr {
   border-bottom: 1px solid var(--border);
 }
 
-.tabla-horarios tr:last-child td {
-  border-bottom: 0;
+.tabla-horarios tr:last-child {
+  border-bottom: none;
+}
+
+.tabla-horarios td {
+  padding: 16px 12px;
+  font-size: 0.9rem;
+}
+
+.tabla-horarios td:first-child {
+  font-weight: 600;
 }
 
 .tabla-horarios td:last-child {
   text-align: right;
+  color: var(--text-muted);
+}
+
+.cerrado {
+  color: var(--danger);
   font-weight: 600;
 }
 
-.tabla-horarios .cerrado {
-  color: var(--danger);
-}
+/* ========================================
+   CONTACTO
+======================================== */
 
 .grid-contacto {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
 }
 
 .contacto-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 22px;
-  box-shadow: var(--shadow-sm);
 }
 
 .contacto-item span {
-  display: block;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--text-muted);
-  margin-bottom: 6px;
+  font-size: 0.86rem;
 }
 
 .contacto-item strong {
-  font-size: 0.98rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
+
+/* ========================================
+   PIE DE PAGINA
+======================================== */
 
 .public-footer {
-  text-align: center;
-  padding: 28px 24px;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  border-top: 1px solid var(--border);
+  padding: 22px;
   background: var(--surface);
+  border-top: 1px solid var(--border);
+  text-align: center;
 }
 
-@media (max-width: 640px) {
-  .public-nav {
-    padding: 14px 20px;
+.public-footer p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1000px) {
+  .grid-servicios {
+    grid-template-columns: repeat(2, 1fr);
   }
+
+  .public-nav {
+    padding: 16px 25px;
+  }
+}
+
+@media (max-width: 650px) {
+  .public-nav {
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .public-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .hero {
+    padding: 40px 6%;
+  }
+
   .hero h1 {
-    font-size: 1.9rem;
+    font-size: 1.7rem;
+  }
+
+  .section {
+    padding: 30px 6%;
+  }
+
+  .grid-servicios {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-contacto {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-publico {
+    padding: 15px;
+  }
+
+  .tabla-horarios td {
+    padding: 13px 7px;
+    font-size: 0.82rem;
   }
 }
